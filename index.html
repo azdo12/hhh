@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engrenagem Branca Linear</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff; /* Fundo preto para contraste total */
+            overflow: hidden;
+        }
+
+        /* A Gangorra Flutuante */
+        .gangorra {
+            position: relative;
+            width: 600px;
+            height: 6px;
+            background-color: #FFDE21;
+            /* Movimento linear e constante */
+            animation: inclinaGangorra 3s linear infinite;
+            transform-origin: center;
+        }
+
+        /* O Hexágono Totalmente Branco */
+        .hexagono {
+            position: absolute;
+            width: 60px;
+            height: 69px;
+            background-color: #FFDE21; /* Preenchimento total branco */
+           
+            /* Forma do Hexágono */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+           
+            /* Posicionamento */
+            left: 50%;
+            bottom: 6px; /* Encostado na superfície da gangorra */
+            margin-left: -30px;
+           
+            /* Animação de rotação e deslize constante */
+            animation: moveEngrenagem 3s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Animação da Gangorra (Inclinação) */
+        @keyframes inclinaGangorra {
+            0%   { transform: rotate(0deg); }
+            25%  { transform: rotate(15deg); }  /* Lado direito abaixa */
+            50%  { transform: rotate(0deg); }
+            75%  { transform: rotate(-15deg); } /* Lado esquerdo abaixa */
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Animação do Hexágono (Deslize e Giro) */
+        @keyframes moveEngrenagem {
+            0% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                /* Vai para a ponta direita girando como uma engrenagem rápida */
+                transform: translateX(270px) rotate(720deg);
+            }
+            50% {
+                transform: translateX(0) rotate(0deg);
+            }
+            75% {
+                /* Vai para a ponta esquerda */
+                transform: translateX(-270px) rotate(-720deg);
+            }
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gangorra">
+        <div class="hexagono"></div>
+    </div>
+
+</body>
+</html>
